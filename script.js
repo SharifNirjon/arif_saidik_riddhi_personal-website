@@ -125,6 +125,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
+    // --- Drag and Drop Profile Picture ---
+    const dropzone = document.getElementById('profile-dropzone');
+    const profilePic = document.getElementById('profile-pic');
+    const fileInput = document.getElementById('file-input');
+
+    if (dropzone && fileInput) {
+        dropzone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) updateProfilePic(e.target.files[0]);
+        });
+
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('drag-active');
+        });
+
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-active'));
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('drag-active');
+            if (e.dataTransfer.files.length > 0) updateProfilePic(e.dataTransfer.files[0]);
+        });
+
+        function updateProfilePic(file) {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    profilePic.src = e.target.result;
+                    try { localStorage.setItem('savedProfilePic', e.target.result); } catch (err) {}
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Load saved picture
+        const savedPic = localStorage.getItem('savedProfilePic');
+        if (savedPic) profilePic.src = savedPic;
+    }
+
     // --- Contact Form Handling ---
     const contactForm = document.querySelector('.contact-form');
     if (contactForm) {

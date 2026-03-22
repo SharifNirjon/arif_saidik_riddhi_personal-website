@@ -55,10 +55,15 @@
                 </div>
             </div>
             <div class="hero-image fade-in">
-                <div class="image-wrapper">
+                <div class="image-wrapper" id="profile-dropzone" title="Click or drag to upload picture">
                     <!-- User's picture here -->
-                    <img src="assets/images/profile.jpg" alt="M. Arif Sadik Riddhie" id="profile-pic" onerror="this.src='https://via.placeholder.com/400x500?text=Profile+Picture'">
+                    <img src="assets/images/profile.jpg" alt="M. Arif Sadik Riddhie" id="profile-pic" onerror="this.src='https://via.placeholder.com/400x500?text=Drag+%26+Drop+Image'">
                     <div class="shape-blob"></div>
+                    <div class="drop-overlay" id="drop-overlay">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Drop picture here</p>
+                    </div>
+                    <input type="file" id="file-input" accept="image/*" style="display: none;">
                 </div>
             </div>
         </div>
